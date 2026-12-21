@@ -651,9 +651,6 @@ ${logs}
       opacity: 0;
       }
       }
-      .santa {
-      animation: b 5s infinite;
-      }
       @keyframes b {
         0% { color: red; }
         25% { color: orange; }
@@ -1859,7 +1856,90 @@ document.getElementById('chat').scrollTo(document.getElementById('chat').scrollX
     p.style.opacity = "1";
     }, Math.random());
   }
-  } else if (dat.type === 'Chooseanothername') {
+  } else ${
+    b === 11 || b === 0
+      ? `
+  if (dat.type === 'santa') {
+    console.log('OOOOO')
+  let p = document.createElement('span');
+  let a = document.createElement('span');
+  let b = document.createElement('span');
+  a.innerHTML = '<b>Santa Claus</b>';
+  a.className = 'santa'
+  b.innerText = ': '+dat.data;
+  p.appendChild(a); p.appendChild(b);
+
+  //b.innerHTML = b.innerHTML.replaceAll('**', '[boldend]');
+  //b.innerHTML = b.innerHTML.replaceAll('*', '[boldstart]');
+  b.innerHTML = b.innerHTML.replace('[b]', '<b>');
+  b.innerHTML = b.innerHTML.replace('[/b]', '</b>');
+  let timing = new Date()
+  p.innerHTML = "<br>"+p.innerHTML;
+  let time = document.createElement('span');
+  time.innerHTML = '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(timing).substring(16, 24)+'">'+String(timing).substring(16, 21)+'</span></small></small>'
+  p.appendChild(time);
+  //p.innerHTML += '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(Date()).substring(16, 24)+'">'+String(Date()).substring(16, 21)+'</span></small></small>'
+  if (!stopAnim) {
+    p.style.opacity = "0";
+    p.style.transition = "0.3s";
+    }
+    p.getElementsByTagName('span')[3].onclick = () => {
+      if (p.getElementsByTagName('span')[3].innerText.split(' ')[0] === String(timing).substring(16, 21)) {
+      p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 21), String(timing).substring(16, 24));
+      } else {
+        p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 24), String(timing).substring(16, 21));
+      }
+    }
+  document.getElementById('messages').appendChild(p);
+  if (!stopAnim) {
+    setTimeout(() => {
+    p.style.opacity = "1";
+    }, Math.random());
+  }
+  document.getElementById('chat').scrollTo(0, document.getElementById('chat').innerHeight*2)
+document.getElementById('chat').scrollTo(document.getElementById('chat').scrollX, document.getElementById('chat').scrollHeight);
+  } else if (dat.type === 'grinch') {
+    console.log('OOOOO')
+  let p = document.createElement('span');
+  let a = document.createElement('span');
+  let b = document.createElement('span');
+  a.innerHTML = '<b>The Grinch</b>';
+  a.className = 'grinch';
+  b.innerText = ': '+dat.data;
+  p.appendChild(a); p.appendChild(b);
+
+  //b.innerHTML = b.innerHTML.replaceAll('**', '[boldend]');
+  //b.innerHTML = b.innerHTML.replaceAll('*', '[boldstart]');
+  b.innerHTML = b.innerHTML.replace('[b]', '<b>');
+  b.innerHTML = b.innerHTML.replace('[/b]', '</b>');
+  let timing = new Date()
+  p.innerHTML = "<br>"+p.innerHTML;
+  let time = document.createElement('span');
+  time.innerHTML = '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(timing).substring(16, 24)+'">'+String(timing).substring(16, 21)+'</span></small></small>'
+  p.appendChild(time);
+  //p.innerHTML += '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(Date()).substring(16, 24)+'">'+String(Date()).substring(16, 21)+'</span></small></small>'
+  if (!stopAnim) {
+    p.style.opacity = "0";
+    p.style.transition = "0.3s";
+    }
+    p.getElementsByTagName('span')[3].onclick = () => {
+      if (p.getElementsByTagName('span')[3].innerText.split(' ')[0] === String(timing).substring(16, 21)) {
+      p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 21), String(timing).substring(16, 24));
+      } else {
+        p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 24), String(timing).substring(16, 21));
+      }
+    }
+  document.getElementById('messages').appendChild(p);
+  if (!stopAnim) {
+    setTimeout(() => {
+    p.style.opacity = "1";
+    }, Math.random());
+  }
+  document.getElementById('chat').scrollTo(0, document.getElementById('chat').innerHeight*2)
+document.getElementById('chat').scrollTo(document.getElementById('chat').scrollX, document.getElementById('chat').scrollHeight);
+  } else`
+      : ""
+  } if (dat.type === 'Chooseanothername') {
     namesubmitted = false;
     ${b === 11 ? "snow(true)" : ""}
     document.getElementById('name').disabled = false;
