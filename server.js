@@ -524,7 +524,7 @@ ${logs}
   overflow-x: 'hidden';
   user-select: none;
   }${
-    b === 11
+    b === 11 || b === 0
       ? `
       .santa {
       animation: b 5s infinite;
@@ -587,7 +587,7 @@ ${logs}
     overflow-y: scroll;
     overflow-wrap: break-word;
     }${
-      b === 0
+      b === 11 || b === 0
         ? `
     .part {
       border-radius: 50%;
@@ -595,8 +595,15 @@ ${logs}
       width: 10px;
       height: 10px;
       position: fixed;
+      user-select: none;
       }
-    @keyframes pa {
+      @keyframes fr {
+      to {
+      transform: translateY(-200px);
+      opacity: 0.3;
+      }
+      }
+      @keyframes pa {
       to {
       transform: translateY(30vh);
       opacity: 0;
@@ -643,7 +650,56 @@ ${logs}
       transform: translateX(-30vh) translateY(-30vh);
       opacity: 0;
       }
-      }`
+      }
+      .santa {
+      animation: b 5s infinite;
+      }
+      @keyframes b {
+        0% { color: red; }
+        25% { color: orange; }
+        50% { color: red; }
+        75% { color: orange; }
+        100% { color: red; }
+      }
+      .grinch {
+        animation: a 5s infinite;
+        cursor: pointer;
+        user-select: none;
+        }
+        @keyframes a {
+        0% { color: lightgreen; }
+        25% { color: darkgreen; }
+        50% { color: lightgreen; }
+        75% { color: darkgreen; }
+        100% { color: lightgreen; }
+        }
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    background-color: black;
+    border-radius: 100%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    }
+    .snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;       /* Sends it behind your content */
+    
+    /* THE FIX: Prevents particles from expanding the container */
+    overflow: hidden;
+    }
+    @keyframes fall {
+    to {
+    transform: translateY(100vh) translateX(20vh);
+    opacity: 0;
+    }
+    }`
         : ""
     }
     .editprompt {
@@ -675,6 +731,7 @@ ${logs}
   </style>
   </head>
   <body>
+  <span id="snow" class="snow"></span>
   <span style="position: fixed; font-family: sans-serif; user-select: none; transition: 0.5s; opacity: 1; transform: translate(-50%, -50%) scale(1.5); text-align: center; top: 50%; left: 50%; z-index: 100;" id="intro"><b style="font-size: 30px;">Chat room - <span id="county" style="transition: 0.3s;">${String(
     Math.floor(view / 2)
   )}</span> Visits <small><small>(<span id="speed"></span>)</small></small></b><br><span id="okay">Connecting...</span> <span id="limit" style="transition: 0.5s;">(?/25)</span><br><input placeholder="Name..." id="name" maxlength="25" disabled><button id="join" disabled>Join</button><button id="spectate" hidden>Spectate</button></span>
@@ -700,104 +757,108 @@ ${logs}
   <script>
   let namesubmitted = false;${
     b === 11
-      ? `
-  let max = ${a === 25 && b === 11 ? "100" : "50"};
+      ? `let max = ${a === 25 && b === 11 ? "100" : "50"};
   let snowing = false;
-  function confetti() {
-    for (let i = 0; i < 50; i++) {
-      setTimeout(() => {
-      let colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
-      colors = colors[Math.floor(Math.random()*colors.length)]
-      let s = document.createElement('span');
-      s.className = 'confetti';
-      s.style = "left: "+Math.random()*100+"%; background-color: "+colors+"; animation-duration: "+Number(Number(Math.random() * Math.random())*3+2)+"s;"
-      document.body.appendChild(s)
-      s.onanimationiteration = () => {
-      s.parentNode.removeChild(s)
-      }
-      }, Math.random() * 5000);
-      }
+  let fireworks = false;
+  setInterval(() => {
+  // this is ALL MADE by ADITYA himself..
+  // pls dont tell me you forgot how to do this frfr
+  // cuz i ain't teaching ya bro grgr! ;)
+  let dayte = new Date()
+  if ((dayte.getMonth() === 0) || ((dayte.getHours() > 9) && (dayte.getUTCDate() === 31))) {
+  fireworks = true;
+  } else {
+  fireworks = false;
   }
-  function onesnow() {
-    for (let i = 0; i < max; i++) {
-      setTimeout(() => {
-      let div = document.createElement('div');
-      div.className = "snowflake";
-      div.style = "left: "+Math.random()*100+"%; animation-duration: "+Number(Number(Math.random() * Math.random())*5+5)+"s;"
-      document.body.appendChild(div)
-      console.log(true)
-      setTimeout(() => {
-      div.onanimationiteration = () => {
-        div.parentNode.removeChild(div)
-        }
-      }, 50);
-      }, Math.random() * 5000);
-      }
-  }
-  function snow(what) {
-  if (what === true) {
-    document.body.style.overflow = 'hidden'
-for (let i = 0; i < max && namesubmitted === false && document.getElementsByClassName('snowflake').length < max; i++) {
+  let shoot = false;
+let chance;
+let gr = new Date().getHours()
+// Go from having those few random ppl blowing fireworks before new year..
+if (gr === 22) {
+chance = Math.floor(Math.random()*6.1);
+} else if (gr === 23) {
+chance = Math.floor(Math.random()*6.2)
+} else if (gr === 0) {
+//.. TO PEOPLE BLOWING THEM ON THE NEW YEAR!!
+chance = Math.floor(Math.random()*11)
+}
+if (chance > 5) {
+shoot = true;
+}
+if (shoot === true && fireworks === true) {
+  let x = Math.floor(Math.random()*window.innerWidth)
+let y = Math.floor(Math.random()*window.innerHeight)/2
+let dot = document.createElement('span');
+dot.className = "part";
+dot.style = "animation: fr linear .5s; top: "+Number(y+200)+"px; left: "+Number(x)+"px;"
+document.body.appendChild(dot);
 setTimeout(() => {
-if (namesubmitted === false) {
-let div = document.createElement('div');
-div.className = "snowflake";
-div.style = "left: "+Math.random()*100+"%; animation-duration: "+Number(Number(Math.random() * Math.random())*5+5)+"s;"
-document.body.appendChild(div)
-console.log(true)
-}
-}, Math.random() * 10000);
-}
+dot.parentNode.removeChild(dot);
+    let colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'darkred', 'darkorange', 'lightgreen', 'darkgreen', 'lightblue', 'darkblue'];
+let mew = Math.floor(Math.random()*2);
+if (mew > 0) {
+mew = true;
 } else {
-  document.body.style.overflow = ''
-  for (let i of document.getElementsByClassName('snowflake')) {
-    i.onanimationiteration = () => {
-    i.parentNode.removeChild(i)
-    }
-    }
+mew = false;
 }
+let color = [];
+if (mew === true) {
+color = [colors[Math.floor(Math.random()*colors.length)], colors[Math.floor(Math.random()*colors.length)]]
 }
-${b === 11 ? "snow(true)" : ""}
-`
-      : ""
-  }${
-      b === 0
-        ? `
-  window.onmousedown = (e) => {
-    let colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
     let col = colors[Math.floor(Math.random() * colors.length)]
+
     let a = document.createElement('span');
-    a.className = "part";
-    a.style = "animation: pa linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
-    
     let b = document.createElement('span');
-    b.className = "part";
-    b.style = "animation: pb linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
-    
     let c = document.createElement('span');
-    c.className = "part";
-    c.style = "animation: pc linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
-    
     let d = document.createElement('span');
-    d.className = "part";
-    d.style = "animation: pd linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
-    
     let g = document.createElement('span');
-    g.className = "part";
-    g.style = "animation: pe linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
-    
     let h = document.createElement('span');
-    h.className = "part";
-    h.style = "animation: pf linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
-    
     let i = document.createElement('span');
-    i.className = "part";
-    i.style = "animation: pg linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
-    
     let j = document.createElement('span');
+    a.className = "part";
+    b.className = "part";
+    c.className = "part";
+    d.className = "part";
+    g.className = "part";
+    h.className = "part";
+    i.className = "part";
     j.className = "part";
-    j.style = "animation: ph linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+
+    if (mew === true) {
+    a.style = "animation: pa linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+color[0]+";";
     
+ b.style = "animation: pb linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+color[0]+";";
+
+    c.style = "animation: pc linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+color[0]+";";
+    
+    d.style = "animation: pd linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+color[0]+";";
+
+    g.style = "animation: pe linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+color[1]+";";
+
+    h.style = "animation: pf linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+color[1]+";";
+
+    i.style = "animation: pg linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+color[1]+";";
+
+    j.style = "animation: ph linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+color[1]+";";
+
+    } else {
+    a.style = "animation: pa linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+
+    b.style = "animation: pb linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+
+    c.style = "animation: pc linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+    
+    d.style = "animation: pd linear .5s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+
+    g.style = "animation: pe linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+
+    h.style = "animation: pf linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+
+    i.style = "animation: pg linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+
+    j.style = "animation: ph linear .7s; top: "+y+"px; left: "+x+"px; background-color: "+col+";";
+}
+
     document.body.appendChild(a)
     document.body.appendChild(b)
     document.body.appendChild(c)
@@ -817,7 +878,156 @@ ${b === 11 ? "snow(true)" : ""}
     i.parentNode.removeChild(i);
     j.parentNode.removeChild(j);
     }, 500);
+}, 490);
+  }
+  }, 100);
+  function confetti() {
+    for (let i = 0; i < 50; i++) {
+      setTimeout(() => {
+      let colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'darkred', 'darkorange', 'lightgreen', 'darkgreen', 'lightblue', 'darkblue']
+      colors = colors[Math.floor(Math.random()*colors.length)]
+      let s = document.createElement('span');
+      s.className = 'confetti';
+      s.style = "left: "+Math.random()*100+"%; background-color: "+colors+"; animation-duration: "+Number(Number(Math.random() * Math.random())*3+2)+"s;"
+      document.getElementById('snow').appendChild(s)
+      s.onanimationiteration = () => {
+      s.parentNode.removeChild(s)
+      }
+      }, Math.random() * 5000);
+      }
+  }
+  function onesnow() {
+    for (let i = 0; i < max; i++) {
+      setTimeout(() => {
+      let div = document.createElement('div');
+      div.className = "snowflake";
+      div.style = "left: "+Math.random()*100+"%; animation-duration: "+Number(Number(Math.random() * Math.random())*5+5)+"s;"
+      document.getElementById('snow').appendChild(div)
+      console.log(true)
+      setTimeout(() => {
+      div.onanimationiteration = () => {
+        div.parentNode.removeChild(div)
+        }
+      }, 50);
+      }, Math.random() * 5000);
+      }
+  }
+  function snow(what) {
+  if (what === true) {
+    document.body.style.overflow = 'hidden'
+for (let i = 0; i < max && namesubmitted === false && document.getElementsByClassName('snowflake').length < max; i++) {
+setTimeout(() => {
+if (namesubmitted === false) {
+let div = document.createElement('div');
+div.className = "snowflake";
+div.style = "left: "+Math.random()*100+"%; animation-duration: "+Number(Number(Math.random() * Math.random())*5+5)+"s;"
+document.getElementById('snow').appendChild(div)
+console.log(true)
+}
+}, Math.random() * 10000);
+}
+} else {
+  //document.body.style.overflow = ''
+  for (let i of document.getElementsByClassName('snowflake')) {
+    i.onanimationiteration = () => {
+    i.parentNode.removeChild(i)
     }
+    }
+}
+}
+${b === 11 || b === 0 ? "snow(true)" : ""}`
+      : ""
+  }${
+      b === 0
+        ? `
+  /* //LEGACY SYSTEM (DISCONTINUED)
+  window.onmousedown = (e) => {
+//
+    let colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'darkred', 'darkorange', 'lightgreen', 'darkgreen', 'lightblue', 'darkblue'];
+let mew = Math.floor(Math.random()*2);
+if (mew > 0) {
+mew = true;
+} else {
+mew = false;
+}
+let color = [];
+if (mew === true) {
+color = [colors[Math.floor(Math.random()*colors.length)], colors[Math.floor(Math.random()*colors.length)]]
+}
+    let col = colors[Math.floor(Math.random() * colors.length)]
+
+    let a = document.createElement('span');
+    let b = document.createElement('span');
+    let c = document.createElement('span');
+    let d = document.createElement('span');
+    let g = document.createElement('span');
+    let h = document.createElement('span');
+    let i = document.createElement('span');
+    let j = document.createElement('span');
+    a.className = "part";
+    b.className = "part";
+    c.className = "part";
+    d.className = "part";
+    g.className = "part";
+    h.className = "part";
+    i.className = "part";
+    j.className = "part";
+
+    if (mew === true) {
+    a.style = "animation: pa linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[0]+";";
+    
+ b.style = "animation: pb linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[0]+";";
+
+    c.style = "animation: pc linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[0]+";";
+    
+    d.style = "animation: pd linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[0]+";";
+
+    g.style = "animation: pe linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[1]+";";
+
+    h.style = "animation: pf linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[1]+";";
+
+    i.style = "animation: pg linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[1]+";";
+
+    j.style = "animation: ph linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+color[1]+";";
+
+    } else {
+    a.style = "animation: pa linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+
+    b.style = "animation: pb linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+
+    c.style = "animation: pc linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+    
+    d.style = "animation: pd linear .5s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+
+    g.style = "animation: pe linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+
+    h.style = "animation: pf linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+
+    i.style = "animation: pg linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+
+    j.style = "animation: ph linear .7s; top: "+e.clientY+"px; left: "+e.clientX+"px; background-color: "+col+";";
+}
+
+    document.body.appendChild(a)
+    document.body.appendChild(b)
+    document.body.appendChild(c)
+    document.body.appendChild(d)
+    document.body.appendChild(g)
+    document.body.appendChild(h)
+    document.body.appendChild(i)
+    document.body.appendChild(j)
+    
+    setTimeout(() => {
+    a.parentNode.removeChild(a);
+    b.parentNode.removeChild(b);
+    c.parentNode.removeChild(c);
+    d.parentNode.removeChild(d);
+    g.parentNode.removeChild(g);
+    h.parentNode.removeChild(h);
+    i.parentNode.removeChild(i);
+    j.parentNode.removeChild(j);
+    }, 500);
+    }*/
   `
         : ""
     }let namee = ""
@@ -1200,7 +1410,7 @@ d.parentNode.removeChild(d);
   a.innerText = dat.name;
   a.innerHTML = '<b>'+a.innerHTML+'</b>'
   b.innerText = ': '+dat.data;${
-    b === 11
+    b === 11 || b === 0
       ? `
       if (b.innerText.toLowerCase().includes('merry christmas')) {
       onesnow();
@@ -1599,7 +1809,7 @@ if (!stopAnim) {
   let b = document.createElement('span');
   //CHECKPOINT
   ${
-    b === 11
+    b === 11 || b === 0
       ? `if (dat.whom === "santa") {
     a.innerHTML = '<b>Santa Claus</b>';
     a.className = 'santa'
@@ -1648,90 +1858,7 @@ document.getElementById('chat').scrollTo(document.getElementById('chat').scrollX
     p.style.opacity = "1";
     }, Math.random());
   }
-  } else ${
-    b === 11
-      ? `
-  if (dat.type === 'santa') {
-    console.log('OOOOO')
-  let p = document.createElement('span');
-  let a = document.createElement('span');
-  let b = document.createElement('span');
-  a.innerHTML = '<b>Santa Claus</b>';
-  a.className = 'santa'
-  b.innerText = ': '+dat.data;
-  p.appendChild(a); p.appendChild(b);
-
-  //b.innerHTML = b.innerHTML.replaceAll('**', '[boldend]');
-  //b.innerHTML = b.innerHTML.replaceAll('*', '[boldstart]');
-  b.innerHTML = b.innerHTML.replace('[b]', '<b>');
-  b.innerHTML = b.innerHTML.replace('[/b]', '</b>');
-  let timing = new Date()
-  p.innerHTML = "<br>"+p.innerHTML;
-  let time = document.createElement('span');
-  time.innerHTML = '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(timing).substring(16, 24)+'">'+String(timing).substring(16, 21)+'</span></small></small>'
-  p.appendChild(time);
-  //p.innerHTML += '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(Date()).substring(16, 24)+'">'+String(Date()).substring(16, 21)+'</span></small></small>'
-  if (!stopAnim) {
-    p.style.opacity = "0";
-    p.style.transition = "0.3s";
-    }
-    p.getElementsByTagName('span')[3].onclick = () => {
-      if (p.getElementsByTagName('span')[3].innerText.split(' ')[0] === String(timing).substring(16, 21)) {
-      p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 21), String(timing).substring(16, 24));
-      } else {
-        p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 24), String(timing).substring(16, 21));
-      }
-    }
-  document.getElementById('messages').appendChild(p);
-  if (!stopAnim) {
-    setTimeout(() => {
-    p.style.opacity = "1";
-    }, Math.random());
-  }
-  document.getElementById('chat').scrollTo(0, document.getElementById('chat').innerHeight*2)
-document.getElementById('chat').scrollTo(document.getElementById('chat').scrollX, document.getElementById('chat').scrollHeight);
-  } else if (dat.type === 'grinch') {
-    console.log('OOOOO')
-  let p = document.createElement('span');
-  let a = document.createElement('span');
-  let b = document.createElement('span');
-  a.innerHTML = '<b>The Grinch</b>';
-  a.className = 'grinch';
-  b.innerText = ': '+dat.data;
-  p.appendChild(a); p.appendChild(b);
-
-  //b.innerHTML = b.innerHTML.replaceAll('**', '[boldend]');
-  //b.innerHTML = b.innerHTML.replaceAll('*', '[boldstart]');
-  b.innerHTML = b.innerHTML.replace('[b]', '<b>');
-  b.innerHTML = b.innerHTML.replace('[/b]', '</b>');
-  let timing = new Date()
-  p.innerHTML = "<br>"+p.innerHTML;
-  let time = document.createElement('span');
-  time.innerHTML = '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(timing).substring(16, 24)+'">'+String(timing).substring(16, 21)+'</span></small></small>'
-  p.appendChild(time);
-  //p.innerHTML += '&nbsp;&nbsp;<small><small><span style="user-select: none; cursor: pointer;" title="Today, at '+String(Date()).substring(16, 24)+'">'+String(Date()).substring(16, 21)+'</span></small></small>'
-  if (!stopAnim) {
-    p.style.opacity = "0";
-    p.style.transition = "0.3s";
-    }
-    p.getElementsByTagName('span')[3].onclick = () => {
-      if (p.getElementsByTagName('span')[3].innerText.split(' ')[0] === String(timing).substring(16, 21)) {
-      p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 21), String(timing).substring(16, 24));
-      } else {
-        p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText = p.getElementsByTagName('span')[3].innerText.replaceAll(String(timing).substring(16, 24), String(timing).substring(16, 21));
-      }
-    }
-  document.getElementById('messages').appendChild(p);
-  if (!stopAnim) {
-    setTimeout(() => {
-    p.style.opacity = "1";
-    }, Math.random());
-  }
-  document.getElementById('chat').scrollTo(0, document.getElementById('chat').innerHeight*2)
-document.getElementById('chat').scrollTo(document.getElementById('chat').scrollX, document.getElementById('chat').scrollHeight);
-  } else`
-      : ""
-  } if (dat.type === 'Chooseanothername') {
+  } else if (dat.type === 'Chooseanothername') {
     namesubmitted = false;
     ${b === 11 ? "snow(true)" : ""}
     document.getElementById('name').disabled = false;
