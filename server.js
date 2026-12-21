@@ -1809,9 +1809,11 @@ if (!stopAnim) {
   ${
     b === 11 || b === 0
       ? `if (dat.whom === "santa") {
+      console.log('YES ITS SANTA')
     a.innerHTML = '<b>Santa Claus</b>';
     a.className = 'santa'
   } else if (dat.whom === "grinch") {
+  console.log('YES ITS GRINCH')
     a.innerHTML = '<b>The Grinch</b>';
     a.className = 'grinch';
   } else `
@@ -3326,15 +3328,13 @@ whom: "mod",
                   .substring(0, 75)),
                   (ws.lastmsgid = id);
               }
-              if (
+             if (
                 dat.data.toLowerCase().includes("ho ho ho") &&
-                ws.cooldownho === false &&
+                (Date.now() - ws.cooldownho > 10000) &&
                 String(Date()).includes("December")
               ) {
-                ws.cooldownho = true;
-                setTimeout(() => {
-                  ws.cooldownho = false;
-                }, 10000);
+               console.log('HOHOHO YESSSSSSSS')
+                ws.cooldownho = new Date().getTime();
                 let messa = [
                   "Ho Ho Ho!",
                   "Ho HO ho!",
