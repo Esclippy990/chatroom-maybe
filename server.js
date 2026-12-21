@@ -1030,7 +1030,8 @@ color = [colors[Math.floor(Math.random()*colors.length)], colors[Math.floor(Math
     }*/
   `
         : ""
-    }let namee = ""
+    }
+  let namee = ""
   let typings = 0;
   let stopAnim = false;
   let focus = false;
