@@ -775,7 +775,7 @@ if (gr === 22) {
 chance = Math.floor(Math.random()*6.1);
 } else if (gr === 23) {
 chance = Math.floor(Math.random()*6.2)
-} else if (gr === 0) {
+} else if (gr === 0 || (dayte.getMonth() === 0)) {
 //.. TO PEOPLE BLOWING THEM ON THE NEW YEAR!!
 chance = Math.floor(Math.random()*11)
 }
