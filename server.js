@@ -924,12 +924,10 @@ console.log(true)
 }, Math.random() * 10000);
 }
 } else {
-console.log('What? false??? alright.')
   //document.body.style.overflow = ''
   for (let i of document.getElementsByClassName('snowflake')) {
     i.onanimationiteration = () => {
     i.parentNode.removeChild(i)
-    console.log('removed a particle')
     }
     }
 }
@@ -2235,7 +2233,7 @@ document.getElementById('e').oninput = () => {
   document.getElementById('spectate').onclick = () => {
     spectate = true;
     namesubmitted = true;
-    ${b === 11 ? "snow(false)" : ""}
+    ${b === 11 || b === 0 ? "snow(false)" : ""}
     document.getElementById('join').disabled = true;
     document.getElementById('chatinput').hidden = true;
     document.getElementById('back').hidden = false;
@@ -2271,7 +2269,7 @@ document.getElementById('e').oninput = () => {
       }, 2000);
       document.getElementById('join').disabled = true;
     } else if (document.getElementById('name').value.replaceAll(' ', '').length > 0) {
-      ${b === 11 ? "snow(false)" : ""}
+      ${b === 11 || b === 0 ? "snow(false)" : ""}
       namesubmitted = true;
       document.getElementById('name').disabled = true;
       document.getElementById('message').disabled = false;
