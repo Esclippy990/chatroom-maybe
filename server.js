@@ -753,7 +753,7 @@ ${logs}
   </body>
   <script>
   let namesubmitted = false;${
-    b === 11
+    b === 11 || b === 0
       ? `let max = ${a === 25 && b === 11 ? "100" : "50"};
   let snowing = false;
   let fireworks = false;
@@ -771,11 +771,11 @@ ${logs}
 let chance;
 let gr = new Date().getHours()
 // Go from having those few random ppl blowing fireworks before new year..
-if (gr === 22) {
+if (gr === 22 || (dayte.getMonth() === 0 && dayte.getDate() === 3)) {
 chance = Math.floor(Math.random()*6.1);
-} else if (gr === 23) {
+} else if (gr === 23 || (dayte.getMonth() === 0 && dayte.getDate() === 2)) {
 chance = Math.floor(Math.random()*6.2)
-} else if (gr === 0 || (dayte.getMonth() === 0)) {
+} else if (gr === 0 || (dayte.getMonth() === 0 && dayte.getDate() === 1)) {
 //.. TO PEOPLE BLOWING THEM ON THE NEW YEAR!!
 chance = Math.floor(Math.random()*11)
 }
