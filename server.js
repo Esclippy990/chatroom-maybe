@@ -924,10 +924,12 @@ console.log(true)
 }, Math.random() * 10000);
 }
 } else {
+console.log('What? false??? alright.')
   //document.body.style.overflow = ''
   for (let i of document.getElementsByClassName('snowflake')) {
     i.onanimationiteration = () => {
     i.parentNode.removeChild(i)
+    console.log('removed a particle')
     }
     }
 }
